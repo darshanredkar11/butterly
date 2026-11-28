@@ -1,4 +1,5 @@
 package com.darshan.butterly
+
 import android.app.Activity
 import android.os.Bundle
 import android.content.Intent
@@ -43,7 +44,7 @@ class MainActivity : Activity() {
         val plugged = status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL
         val temp = (i?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0) / 10.0
         val volt = (i?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0) ?: 0) / 1000.0
-        levelText.text = "${pct}%"
+        levelText.text = "$pct%"
         details.text = "Temperature: ${if (temp > 0) "%.1f°C".format(temp) else "N/A"} | Voltage: ${if (volt > 0) "%.2f V".format(volt) else "N/A"}\n${if (plugged) "Charging" else "On battery"}"
         advice.text = adviceFor(pct, plugged)
     }
